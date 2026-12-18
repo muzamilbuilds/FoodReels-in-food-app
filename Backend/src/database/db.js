@@ -1,7 +1,11 @@
+// connect to database and how server is connected with database
+
 const mangoose = require("mongoose");
 
 function connectDB() {
-    mangoose.connect("mangodb://localhost:27017/Food-view")
+    const mongoUrl = process.env.MONGODB_URI || "mongodb://localhost:27017/Project2";
+
+    mangoose.connect(mongoUrl)
     .then(() => {
         console.log('MangoDB connected ');
     })
