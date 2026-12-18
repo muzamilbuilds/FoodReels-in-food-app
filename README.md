@@ -1,0 +1,1 @@
+A food delivery app like Foodpanda and Zomato, but with a Reels feature built into it. Restaurant owners can upload short videos of their food, and users can scroll through them, like, comment, and order food directly from the reels using an Order Now button.
