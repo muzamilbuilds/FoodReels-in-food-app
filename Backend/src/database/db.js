@@ -3,9 +3,8 @@
 const mangoose = require("mongoose");
 
 function connectDB() {
-    const mongoUrl = process.env.MONGODB_URI || "mongodb://localhost:27017/Project2";
-
-    mangoose.connect(mongoUrl)
+    mangoose.connect("process.env.MANGODB_URI")
+    
     .then(() => {
         console.log('MangoDB connected ');
     })

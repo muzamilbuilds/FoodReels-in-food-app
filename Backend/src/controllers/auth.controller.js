@@ -28,7 +28,7 @@ async function registerUser(req, res) {
 
     const token = jwt.sign({
        id: user._id,
-    }, "jwt required here")
+    }, process.env.JWT_SECRET)
 
     res.cookie("token", token )
 
@@ -67,11 +67,11 @@ async function loginUser(req, res) {
     const token = jwt.sign({
         id: user._id,
         email: user.email
-    }, "jwt required here")
+    }, process.env.JWT_SECRET)
 
-    res.cookie("token", token)
+    res.cookie("token", token);
 
-    res.status(201).json({
+     res.status(201).json({
         message: "User logged in successfully",
         user: {
             _id: user._id,  
@@ -80,7 +80,15 @@ async function loginUser(req, res) {
         }
     })
 }
+ function logoutUser(req, res) {
+    res.clearCookie("token");
+    res.status(200).json({
+        message: "User logged out successfully"
+    });
+}
+
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    logoutUser
 }
