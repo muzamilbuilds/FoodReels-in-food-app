@@ -1,17 +1,12 @@
 const usermodel = require("../models/user.model")
-const bcrypt = require("bcryptjs")
-const jwt = require("jsonwebtoken")
+const bcrypt = require('bcryptjs')
+const jwt = require('jsonwebtoken')
 
 
 
 async function registerUser(req, res) {
-    const { fullName, email, password } = req.body; // data recieve from frontend inshort req.body
 
-    if (!process.env.JWT_SECRET) {
-        return res.status(500).json({
-            message: "Server configuration error"
-        })
-    }
+    const { fullName, email, password } = req.body; // data recieve from frontend inshort req.body
 
     const isUserAlreadyExist = await usermodel.findOne({
         email
@@ -26,15 +21,14 @@ async function registerUser(req, res) {
     const hashedPassword = await bcrypt.hash(password, 10); // hash the password
 
     const user = await usermodel.create({ // create user in database mango db
-        "fullName": fullName,
-        "email": email,
-        "password": hashedPassword
+        fullName ,
+        email ,
+        password : hashedPassword
     })
 
     const token = jwt.sign({
        id: user._id,
-        email: user.email 
-    }, process.env.JWT_SECRET)
+    }, process.env.JWT_SECRET, )
 
     res.cookie("token", token )
 
@@ -51,12 +45,6 @@ async function registerUser(req, res) {
 async function loginUser(req, res) {
 
     const {email, password} = req.body;
-
-    if (!process.env.JWT_SECRET) {
-        return res.status(500).json({
-            message: "Server configuration error"
-        })
-    }
 
     const user = await usermodel.findOne({
         email
@@ -78,12 +66,11 @@ async function loginUser(req, res) {
 
     const token = jwt.sign({
         id: user._id,
-        email: user.email
-    }, process.env.JWT_SECRET)
+    }, process.env.JWT_SECRET,)
 
-    res.cookie("token", token)
+    res.cookie("token", token);
 
-    res.status(201).json({
+     res.status(201).json({
         message: "User logged in successfully",
         user: {
             _id: user._id,  
@@ -92,7 +79,15 @@ async function loginUser(req, res) {
         }
     })
 }
+ function logoutUser(req, res) {
+    res.clearCookie("token");
+    res.status(200).json({
+        message: "User logged out successfully"
+    });
+}
+
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    logoutUser
 }
