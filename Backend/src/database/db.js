@@ -1,9 +1,9 @@
 // connect to database and how server is connected with database
 
-const mangoose = require("mongoose");
+const mongoose = require("mongoose");
 
 function connectDB() {
-    mangoose.connect("process.env.MANGODB_URI")
+    mongoose.connect(process.env.MONGODB_URI)
     
     .then(() => {
         console.log('MangoDB connected ');
