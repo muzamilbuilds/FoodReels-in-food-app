@@ -90,11 +90,11 @@ async function loginUser(req, res) {
 async function registerFoodPartner(req, res) {
      const { name, email, password } = req.body; 
 
-     const isAccountAlreadyExists = await foodPartnerModel.findOne({
+     const isAccountAlreadyExists = await foodpartnerModel.findOne({
         email
      });
 
-     if (isAccountAlreadyExist) {
+     if (isAccountAlreadyExists) {
         return res.status(400).json({
             message: "Food Partner already exists"
         })
@@ -102,7 +102,7 @@ async function registerFoodPartner(req, res) {
 
      const hashedPassword = await bcrypt.hash(password, 10);
 
-     const foodPartner = await foodPartnerModel.create({
+     const foodPartner = await foodpartnerModel.create({
        name,
        email,
        password: hashedPassword   
@@ -128,7 +128,7 @@ async function loginFoodPartner (req , res){
 
     const {email, password} = req.body;
 
-    const foodPartner = await foodPartnerModel.findOne({
+    const foodPartner = await foodpartnerModel.findOne({
         email
     })
 
@@ -147,17 +147,17 @@ async function loginFoodPartner (req , res){
     }
 
     const token = jwt.sign({
-        id: user._id,
+        id: foodPartner._id,
     }, process.env.JWT_SECRET,)
 
     res.cookie("token", token);
 
      res.status(201).json({
         message: "User logged in successfully",
-        functionpartnerLogin: {
+        foodPartner: {
             _id: foodPartner._id,  
             email: foodPartner.email,
-            fullName: foodPartner.fullName
+            name: foodPartner.name
         }
     })
 }
@@ -168,8 +168,6 @@ async function loginFoodPartner (req , res){
         message: "User logged out successfully"
     });
 }
-// these are for partner 
-
 module.exports = {
     registerUser,
     loginUser,
