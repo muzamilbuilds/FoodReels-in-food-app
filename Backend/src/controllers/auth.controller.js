@@ -1,7 +1,7 @@
 const usermodel = require("../models/user.model")
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken');
-const foodpartnerModel = require("../models/foodpartner.model");
+const foodPartnerModel = require("../models/foodpartner.model");
 
 
 
@@ -90,7 +90,7 @@ async function loginUser(req, res) {
 async function registerFoodPartner(req, res) {
      const { name, email, password } = req.body; 
 
-     const isAccountAlreadyExists = await foodpartnerModel.findOne({
+     const isAccountAlreadyExists = await foodPartnerModel.findOne({
         email
      });
 
@@ -102,7 +102,7 @@ async function registerFoodPartner(req, res) {
 
      const hashedPassword = await bcrypt.hash(password, 10);
 
-     const foodPartner = await foodpartnerModel.create({
+     const foodPartner = await foodPartnerModel.create({
        name,
        email,
        password: hashedPassword   
@@ -128,7 +128,7 @@ async function loginFoodPartner (req , res){
 
     const {email, password} = req.body;
 
-    const foodPartner = await foodpartnerModel.findOne({
+    const foodPartner = await foodPartnerModel.findOne({
         email
     })
 
@@ -165,7 +165,7 @@ async function loginFoodPartner (req , res){
  function logoutFoodPartner(req, res) {
     res.clearCookie("token");
     res.status(200).json({
-        message: "User logged out successfully"
+        message: "Food Partner logged out successfully"
     });
 }
 module.exports = {
